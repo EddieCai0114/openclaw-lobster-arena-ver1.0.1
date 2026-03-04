@@ -1,0 +1,369 @@
+:root {
+  --bg-deep: #051b23;
+  --bg-mid: #0d2f3d;
+  --sea-light: #88d8ff;
+  --foam: #d7f2ff;
+  --coral: #ff7b54;
+  --coral-soft: #ffb26b;
+  --mint: #6ef3d6;
+  --text-main: #f3fbff;
+  --text-dim: #c1deea;
+  --card: rgba(6, 31, 41, 0.7);
+  --stroke: rgba(179, 232, 255, 0.24);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  position: relative;
+  font-family: "Avenir Next Condensed", "PingFang SC", "Hiragino Sans GB",
+    "Trebuchet MS", sans-serif;
+  color: var(--text-main);
+  background: radial-gradient(circle at 15% 20%, #144b60 0%, transparent 35%),
+    radial-gradient(circle at 90% 5%, #1b5369 0%, transparent 32%),
+    linear-gradient(160deg, var(--bg-deep), var(--bg-mid));
+  padding: 2rem 1.2rem 3rem;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(
+      rgba(196, 239, 255, 0.06) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, rgba(196, 239, 255, 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.5;
+}
+
+.hero {
+  max-width: 1180px;
+  margin: 0 auto 1.2rem;
+  padding: 1.2rem 1.3rem;
+  border: 1px solid var(--stroke);
+  background: linear-gradient(
+    145deg,
+    rgba(18, 66, 83, 0.85),
+    rgba(8, 38, 50, 0.92)
+  );
+  border-radius: 18px;
+  box-shadow: 0 18px 46px rgba(4, 16, 22, 0.45);
+  animation: popIn 0.55s ease;
+}
+
+.hero h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.8rem, 2.8vw, 2.8rem);
+  letter-spacing: 0.06em;
+  color: var(--foam);
+}
+
+.hero p {
+  margin: 0.2rem 0;
+  color: var(--text-dim);
+}
+
+.kicker {
+  margin: 0 0 0.3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--coral-soft);
+  font-weight: 700;
+  font-size: 0.78rem;
+}
+
+.meta-row {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.8rem;
+}
+
+.pill {
+  border: 1px solid var(--stroke);
+  border-radius: 12px;
+  padding: 0.68rem 0.72rem;
+  background: rgba(2, 23, 32, 0.35);
+}
+
+.pill span {
+  display: block;
+  color: var(--text-dim);
+  font-size: 0.82rem;
+}
+
+.pill strong {
+  color: var(--mint);
+  font-size: 1rem;
+}
+
+main {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  gap: 1rem;
+}
+
+.panel {
+  border: 1px solid var(--stroke);
+  border-radius: 16px;
+  background: var(--card);
+  padding: 1rem;
+  backdrop-filter: blur(5px);
+  animation: rise 0.55s ease;
+}
+
+.panel-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 0.8rem;
+  gap: 0.8rem;
+}
+
+.panel h2 {
+  margin: 0;
+  color: var(--foam);
+  letter-spacing: 0.05em;
+}
+
+.panel small {
+  color: var(--text-dim);
+}
+
+.leaderboard-table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.leaderboard-table th,
+.leaderboard-table td {
+  padding: 0.5rem 0.48rem;
+  border-bottom: 1px solid rgba(194, 238, 255, 0.15);
+  font-size: 0.95rem;
+}
+
+.leaderboard-table th {
+  color: var(--coral-soft);
+  font-weight: 700;
+  text-align: left;
+}
+
+.leaderboard-table td strong {
+  color: var(--mint);
+}
+
+.arena-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.9rem;
+}
+
+.robot-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.7rem;
+  border: 1px solid rgba(165, 226, 252, 0.28);
+  border-radius: 12px;
+  background: rgba(3, 22, 30, 0.46);
+  padding: 0.75rem;
+}
+
+.robot-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.robot-name {
+  margin: 0;
+  color: var(--foam);
+  font-size: 1.08rem;
+}
+
+.robot-id {
+  margin: 0.12rem 0;
+  color: var(--text-dim);
+  font-size: 0.78rem;
+}
+
+.robot-meta {
+  margin: 0.15rem 0;
+  color: var(--text-dim);
+  font-size: 0.86rem;
+}
+
+.robot-action {
+  margin-top: 0.3rem;
+  color: var(--coral-soft);
+  font-size: 0.85rem;
+}
+
+.robot-memory {
+  margin: 0.25rem 0 0;
+  color: #c2ffd6;
+  font-size: 0.82rem;
+}
+
+.robot-memory-sub {
+  margin: 0.16rem 0 0;
+  color: #b2dbe8;
+  font-size: 0.78rem;
+}
+
+.skill-list {
+  margin-top: 0.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.skill-tag {
+  font-size: 0.75rem;
+  color: #002730;
+  background: linear-gradient(120deg, #95f4f4, #b4ffd5);
+  padding: 0.16rem 0.4rem;
+  border-radius: 999px;
+}
+
+.s-neutral {
+  background: linear-gradient(120deg, #c9e0ea, #f2fdff);
+}
+
+.s-metal {
+  background: linear-gradient(120deg, #f6f7ff, #d6deff);
+}
+
+.s-wood {
+  background: linear-gradient(120deg, #b8ffd4, #e8ffe9);
+}
+
+.s-water {
+  background: linear-gradient(120deg, #afe1ff, #d7f0ff);
+}
+
+.s-fire {
+  background: linear-gradient(120deg, #ffb182, #ffd9a8);
+}
+
+.s-earth {
+  background: linear-gradient(120deg, #e4d2af, #f8ebc4);
+}
+
+.pixel-avatar {
+  width: 76px;
+  height: 76px;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  border: 1px solid rgba(204, 244, 255, 0.45);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 3px rgba(2, 16, 22, 0.62);
+}
+
+.pixel-avatar span {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.p0 {
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.p1 {
+  background: #5ef0db;
+}
+
+.p2 {
+  background: #ff8457;
+}
+
+.p3 {
+  background: #ffe6b7;
+}
+
+.log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.log-item {
+  padding: 0.48rem 0.55rem;
+  border-radius: 8px;
+  background: rgba(5, 36, 48, 0.52);
+  border: 1px solid rgba(176, 233, 255, 0.16);
+  font-size: 0.87rem;
+  color: var(--text-dim);
+}
+
+.log-time {
+  color: var(--mint);
+  margin-right: 0.45rem;
+}
+
+.empty {
+  padding: 1rem;
+  border: 1px dashed rgba(163, 229, 255, 0.4);
+  border-radius: 10px;
+  color: var(--text-dim);
+}
+
+footer {
+  max-width: 1180px;
+  margin: 1rem auto 0;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 720px) {
+  body {
+    padding: 1rem 0.8rem 1.8rem;
+  }
+  .robot-card {
+    grid-template-columns: 68px 1fr;
+  }
+  .pixel-avatar {
+    width: 68px;
+    height: 68px;
+  }
+}

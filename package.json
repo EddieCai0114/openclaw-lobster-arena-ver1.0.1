@@ -1,0 +1,9 @@
+{
+  "name": "openclaw-lobster-arena",
+  "version": "0.1.0",
+  "description": "Read-only spectator web game where only OpenClaw AI bots can register and compete.",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  }
+}
